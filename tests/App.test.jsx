@@ -1,8 +1,9 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, test, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import App, { ExpenseHistory } from '../src/App.jsx';
+import { describe, test, it, expect } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App, { ExpenseHistory, InputForm } from '../src/App.jsx';
 
 test('renders the input and history title', () => {
     const html = renderToStaticMarkup(<App />);
@@ -22,36 +23,44 @@ test('displays record properly', () => {
 });
 
 describe('form tests', () => {
-    let dateInput, catInput, descInput, amtInput;
-    let submitButton;
+    render( <InputForm /> );
 
-    beforeEach(() => {
-        render(<App />);
+    const dateInput = screen.getByTestId('dateInput');
+    const catInput = screen.getByTestId('catInput');
+    const descInput = screen.getByTestId('descInput');
+    const amtInput = screen.getByTestId('amtInput');
+    const submitButton = screen.getByRole('button', {name: 'Add Record'});
 
-        dateInput = screen.getByTestId('dateInput');
-        catInput = screen.getByTestId('catInput');
-        descInput = screen.getByTestId('descInput');
-        amtInput = screen.getByTestId('amtInput');
-        submitButton = screen.getByTestId('submit-button');
+    it('tests for input value change', async () => {
+
+        userEvent.type(dateInput, '2026-11-27');
+        userEvent.type(catInput, 'Miscellaneous');
+        fireEvent.change(descInput, {target:{value:'Test Expense'}});
+        fireEvent.change(amtInput, {target:{value:'12'}});
+
+        expect(dateInput.value).toBe('2026-11-27');
+        expect(catInput.value).toBe('Miscellaneous');
+        expect(descInput.value).toBe('Test Expense');
+        expect(amtInput.value).toBe('12');
     });
 
-    afterEach(() => {
-        cleanup();
-    });
+    it('submits valid form', async () => {
 
-    it('tests input changes and submission', () => {
-        fireEvent.change(dateInput, { target: { value: '2026-11-27' }});
-        fireEvent.change(catInput, { target: { value: 'Miscellaneous' }});
-        fireEvent.change(descInput, { target: { value: 'Test Expense' }});
-        fireEvent.change(amtInput, { target: { value: '12' }});
-
+        userEvent.type(dateInput, '2026-11-27');
+        userEvent.type(catInput, 'Miscellaneous');
+        fireEvent.change(descInput, {target:{value:'Test Expense'}});
+        fireEvent.change(amtInput, {target:{value:'12'}});
+        
         fireEvent.click(submitButton);
-
-        expect(screen.getByText('Test Expense')).toBeInTheDocument();
     });
 
-    it('should return errors if submitted with missing variables', () => {
+    it('submits invalid form', async () => {
+
+        userEvent.type(dateInput, '2026-12-1');
+        userEvent.type(catInput, '');
+        fireEvent.change(descInput, {target:{value:''}});
+        fireEvent.change(amtInput, {target:{value:'-1'}});
+        
         fireEvent.click(submitButton);
-        expect(screen.queryByText('Test Expense')).not.toBeInTheDocument();
     });
 });

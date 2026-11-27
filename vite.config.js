@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: 'node',
+    environment: 'happy-dom',
     include: ['tests/**/*.test.jsx'],
     coverage: {
       provider: 'v8',

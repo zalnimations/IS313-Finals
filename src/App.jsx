@@ -34,7 +34,7 @@ export function ExpenseHistory(props) {
     );
 }
 
-function App() {
+export function InputForm({onSubmit}) {
     // Record Variables
     var todaysDate = new Date();
     var date = todaysDate.toISOString().substring(0, 10);
@@ -111,7 +111,7 @@ function App() {
                             name="date"
                             value={recordForm.date}
                             onChange={handleInput}
-                            id="dateInput"
+                            data-testid="dateInput"
                         />
                         <br/>
                         {errors.date && <span style={{ color: 'red' }}>{errors.date}</span>}
@@ -126,7 +126,7 @@ function App() {
                             name="category"
                             value={recordForm.category}
                             onChange={handleInput}
-                            id="catInput"
+                            data-testid="catInput"
                         />
                         <br/>
                         {errors.category && <span style={{ color: 'red' }}>{errors.category}</span>}
@@ -141,7 +141,7 @@ function App() {
                             name="description"
                             value={recordForm.description}
                             onChange={handleInput}
-                            id="descInput"
+                            data-testid="descInput"
                         />
                         <br/>
                         {errors.description && <span style={{ color: 'red' }}>{errors.description}</span>}
@@ -156,7 +156,7 @@ function App() {
                             name="amount"
                             value={recordForm.amount}
                             onChange={handleInput}
-                            id="amtInput"
+                            data-testid="amtInput"
                         />
                         <br/>
                         {errors.amount && <span style={{ color: 'red' }}>{errors.amount}</span>}
@@ -164,8 +164,16 @@ function App() {
                     <button type="submit" id="submit-button">Add Record</button>
                 </form>
             </div>
-
+            
             <ExpenseHistory history={validRecordData} />
+        </>
+    );
+}
+
+function App() {
+    return (
+        <>
+            <InputForm />
         </>
     )
 }
