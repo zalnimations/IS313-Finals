@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 
 function ExpenseHistory(props) {
+    let propHistory = Array.from(props.history);
     return (
         <div>
             <h3>Expense History</h3>
@@ -17,7 +18,7 @@ function ExpenseHistory(props) {
                     {props.history.length === 0 ? (
                         <></>
                     ) : (
-                        props.history.map((item, index) => (
+                        propHistory.reverse().map((item, index) => (
                             <tr key={index}>
                                 <td>{item.date}</td>
                                 <td>{item.category}</td>
