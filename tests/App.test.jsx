@@ -26,6 +26,8 @@ describe('form tests', () => {
     let submitButton;
 
     beforeEach(() => {
+        render(<App />);
+        
         dateInput = screen.getByTestId('dateInput');
         catInput = screen.getByTestId('catInput');
         descInput = screen.getByTestId('descInput');
