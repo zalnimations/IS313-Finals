@@ -105,11 +105,13 @@ function App() {
                     {/* Date Field */}
                     <div>
                         <label>Date</label>
+                        <br/>
                         <input
                             type="date"
                             name="date"
                             value={recordForm.date}
                             onChange={handleInput}
+                            id="dateInput"
                         />
                         <br/>
                         {errors.date && <span style={{ color: 'red' }}>{errors.date}</span>}
@@ -118,11 +120,13 @@ function App() {
                     {/* Category Field */}
                     <div>
                         <label>Category</label>
+                        <br/>
                         <input
                             type="text"
                             name="category"
                             value={recordForm.category}
                             onChange={handleInput}
+                            id="catInput"
                         />
                         <br/>
                         {errors.category && <span style={{ color: 'red' }}>{errors.category}</span>}
@@ -131,11 +135,13 @@ function App() {
                     {/* Description Field */}
                     <div>
                         <label>Description</label>
+                        <br/>
                         <input
                             type="text"
                             name="description"
                             value={recordForm.description}
                             onChange={handleInput}
+                            id="descInput"
                         />
                         <br/>
                         {errors.description && <span style={{ color: 'red' }}>{errors.description}</span>}
@@ -144,16 +150,18 @@ function App() {
                     {/* Amount Field */}
                     <div>
                         <label>Amount</label>
+                        <br/>
                         <input
                             type="number"
                             name="amount"
                             value={recordForm.amount}
                             onChange={handleInput}
+                            id="amtInput"
                         />
                         <br/>
                         {errors.amount && <span style={{ color: 'red' }}>{errors.amount}</span>}
                     </div>
-                    <button type="submit">Add Record</button>
+                    <button type="submit" id="submit-button">Add Record</button>
                 </form>
             </div>
 

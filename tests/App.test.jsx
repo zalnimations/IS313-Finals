@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, test } from 'vitest';
+import { describe, it, expect, beforeEach, afteEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import App, { ExpenseHistory } from '../src/App.jsx';
 
-test('renders the input and history title', () => {
+describe('renders the input and history title', () => {
     const html = renderToStaticMarkup(<App />);
     expect(html).toContain('Input Expenses');
     expect(html).toContain('Expense History');
 });
 
-test('displays record properly', () => {
+describe('displays record properly', () => {
     const html = renderToStaticMarkup(<ExpenseHistory history={[{
         date:"2026-11-27",
         category:"Miscellaneous",
@@ -18,4 +19,37 @@ test('displays record properly', () => {
     }]} />);
     expect(html).toContain('Test Expense');
     expect(html).toContain('21');
+});
+
+describe('form tests', () => {
+    let dateInput, catInput, descInput, amtInput;
+    let submitButton;
+
+    beforeEach(() => {
+        dateInput = screen.getByTestId('dateInput');
+        catInput = screen.getByTestId('catInput');
+        descInput = screen.getByTestId('descInput');
+        amtInput = screen.getByTestId('amtInput');
+        submitButton = screen.getByTestId('submit-button');
+    });
+
+    afterEach(() => {
+        cleanup();
+    });
+
+    it('tests input changes and submission', () => {
+        fireEvent.change(dateInput, { target: { value: '2026-11-27' }});
+        fireEvent.change(catInput, { target: { value: 'Miscellaneous' }});
+        fireEvent.change(descInput, { target: { value: 'Test Expense' }});
+        fireEvent.change(amtInput, { target: { value: '12' }});
+
+        fireEvent.click(submitButton);
+
+        expect(screen.getByText('Test Expense')).toBeInTheDocument();
+    });
+
+    it('should return errors if submitted with missing variables', () => {
+        fireEvent.click(submitButton);
+        expect(screen.queryByText('Test Expense')).not.toBeInTheDocument();
+    });
 });
