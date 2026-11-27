@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1795802687111" clover="3.2.0">
-  <project timestamp="1795802687111" name="All files">
+<coverage generated="1795803407378" clover="3.2.0">
+  <project timestamp="1795803407378" name="All files">
     <metrics statements="33" coveredstatements="12" conditionals="24" coveredconditionals="8" methods="6" coveredmethods="3" elements="63" coveredelements="23" complexity="0" loc="33" ncloc="33" packages="1" files="1" classes="1"/>
     <file name="App.jsx" path="C:\Users\Paolo\Documents\schoolwork\IS313\finals\expense-tracker\src\App.jsx">
       <metrics statements="33" coveredstatements="12" conditionals="24" coveredconditionals="8" methods="6" coveredmethods="3"/>
