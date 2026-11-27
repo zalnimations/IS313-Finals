@@ -1,16 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, test, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import App, { ExpenseHistory } from '../src/App.jsx';
 
-describe('renders the input and history title', () => {
+test('renders the input and history title', () => {
     const html = renderToStaticMarkup(<App />);
     expect(html).toContain('Input Expenses');
     expect(html).toContain('Expense History');
 });
 
-describe('displays record properly', () => {
+test('displays record properly', () => {
     const html = renderToStaticMarkup(<ExpenseHistory history={[{
         date:"2026-11-27",
         category:"Miscellaneous",
@@ -27,7 +27,7 @@ describe('form tests', () => {
 
     beforeEach(() => {
         render(<App />);
-        
+
         dateInput = screen.getByTestId('dateInput');
         catInput = screen.getByTestId('catInput');
         descInput = screen.getByTestId('descInput');
