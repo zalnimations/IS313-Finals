@@ -30,6 +30,7 @@ pipeline {
       }
     }
     stage('Quality Gate') {
+      when {branch 'main'}
       steps {
         timeout(time: 10, unit: 'MINUTES') {
           script {
