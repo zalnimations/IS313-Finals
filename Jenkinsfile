@@ -17,6 +17,7 @@ pipeline {
       }
     }
     stage('SonarQube Analysis') {
+      when {branch 'main'}
       steps {
         script {
           def scannerHome = tool 'SonarScanner'
