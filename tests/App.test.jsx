@@ -57,8 +57,8 @@ describe('form tests', () => {
     it('submits invalid form', async () => {
 
         userEvent.type(dateInput, '2026-12-1');
-        userEvent.type(catInput, '');
-        fireEvent.change(descInput, {target:{value:''}});
+        userEvent.type(catInput, ' ');
+        fireEvent.change(descInput, {target:{value:' '}});
         fireEvent.change(amtInput, {target:{value:'-1'}});
         
         fireEvent.click(submitButton);
