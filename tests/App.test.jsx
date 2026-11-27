@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, it, expect, beforeEach, afteEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import App, { ExpenseHistory } from '../src/App.jsx';
 
