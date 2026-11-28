@@ -93,6 +93,7 @@ export function InputForm({onSubmit}) {
                 amount: ''
             });
             setErrors({});
+            onSubmit();
         }
     }
 

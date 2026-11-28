@@ -1,8 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, test, it, expect } from 'vitest';
+import { describe, test, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import App, { ExpenseHistory, InputForm } from '../src/App.jsx';
 
 test('renders the input and history title', () => {
@@ -23,7 +22,8 @@ test('displays record properly', () => {
 });
 
 describe('form tests', () => {
-    render( <InputForm /> );
+    const mockHandleSubmit = vi.fn();
+    render( <InputForm onSubmit={mockHandleSubmit} /> );
 
     const dateInput = screen.getByTestId('dateInput');
     const catInput = screen.getByTestId('catInput');
@@ -52,6 +52,8 @@ describe('form tests', () => {
         fireEvent.change(amtInput, {target:{value:'12'}});
         
         fireEvent.click(submitButton);
+
+        expect(mockHandleSubmit).toHaveBeenCalled();
     });
 
     it('submits invalid form 1', async () => {
@@ -62,6 +64,8 @@ describe('form tests', () => {
         fireEvent.change(amtInput, {target:{value:''}});
         
         fireEvent.click(submitButton);
+
+        expect(mockHandleSubmit).toHaveBeenCalled();
     });
 
     it('submits invalid form 2', async () => {
@@ -72,5 +76,7 @@ describe('form tests', () => {
         fireEvent.change(amtInput, {target:{value:'-1'}});
         
         fireEvent.click(submitButton);
+
+        expect(mockHandleSubmit).toHaveBeenCalled();
     });
 });
