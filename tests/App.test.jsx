@@ -33,12 +33,12 @@ describe('form tests', () => {
 
     it('tests for input value change', async () => {
 
-        userEvent.type(dateInput, '2026-11-27');
+        userEvent.type(dateInput, '2026-11-28');
         userEvent.type(catInput, 'Miscellaneous');
         fireEvent.change(descInput, {target:{value:'Test Expense'}});
         fireEvent.change(amtInput, {target:{value:'12'}});
 
-        expect(dateInput.value).toBe('2026-11-27');
+        expect(dateInput.value).toBe('2026-11-28');
         expect(catInput.value).toBe('Miscellaneous');
         expect(descInput.value).toBe('Test Expense');
         expect(amtInput.value).toBe('12');
@@ -46,7 +46,7 @@ describe('form tests', () => {
 
     it('submits valid form', async () => {
 
-        userEvent.type(dateInput, '2026-11-27');
+        userEvent.type(dateInput, '2026-11-28');
         userEvent.type(catInput, 'Miscellaneous');
         fireEvent.change(descInput, {target:{value:'Test Expense'}});
         fireEvent.change(amtInput, {target:{value:'12'}});
@@ -54,9 +54,19 @@ describe('form tests', () => {
         fireEvent.click(submitButton);
     });
 
-    it('submits invalid form', async () => {
+    it('submits invalid form 1', async () => {
 
-        userEvent.type(dateInput, '2026-12-1');
+        userEvent.type(dateInput, '2027-12-1');
+        userEvent.type(catInput, ' ');
+        fireEvent.change(descInput, {target:{value:' '}});
+        fireEvent.change(amtInput, {target:{value:''}});
+        
+        fireEvent.click(submitButton);
+    });
+
+    it('submits invalid form 2', async () => {
+
+        userEvent.type(dateInput, '2027-12-1');
         userEvent.type(catInput, ' ');
         fireEvent.change(descInput, {target:{value:' '}});
         fireEvent.change(amtInput, {target:{value:'-1'}});
