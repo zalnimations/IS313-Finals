@@ -1,5 +1,4 @@
 import React, {useState} from 'react';
-import './App.css';
 
 export function ExpenseHistory(props) {
     let propHistory = Array.from(props.history);
@@ -106,7 +105,7 @@ export function InputForm({onSubmit}) {
 
                     {/* Date Field */}
                     <div>
-                        <label>Date</label>
+                        <label htmlFor="date">Date</label>
                         <br/>
                         <input
                             type="date"
