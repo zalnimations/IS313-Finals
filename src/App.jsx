@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import './App.css';
 
 export function ExpenseHistory(props) {
     let propHistory = Array.from(props.history);
