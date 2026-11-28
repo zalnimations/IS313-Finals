@@ -105,7 +105,7 @@ export function InputForm({onSubmit}) {
 
                     {/* Date Field */}
                     <div>
-                        <label for="date">Date</label>
+                        <label htmlFor="date">Date</label>
                         <br/>
                         <input
                             type="date"
@@ -121,7 +121,7 @@ export function InputForm({onSubmit}) {
 
                     {/* Category Field */}
                     <div>
-                        <label for="category">Category</label>
+                        <label htmlFor="category">Category</label>
                         <br/>
                         <input
                             type="text"
@@ -137,7 +137,7 @@ export function InputForm({onSubmit}) {
 
                     {/* Description Field */}
                     <div>
-                        <label for="description">Description</label>
+                        <label htmlFor="description">Description</label>
                         <br/>
                         <input
                             type="text"
@@ -153,7 +153,7 @@ export function InputForm({onSubmit}) {
 
                     {/* Amount Field */}
                     <div>
-                        <label for="amount">Amount</label>
+                        <label htmlFor="amount">Amount</label>
                         <br/>
                         <input
                             type="number"
