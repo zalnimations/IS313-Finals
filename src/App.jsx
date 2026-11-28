@@ -75,7 +75,7 @@ export function InputForm({onSubmit}) {
             newErrors.amount = 'Do not leave this field empty';
         }
         // Validate amount entry (less than 0)
-        if (parseFloat(recordForm.amount) <= 0) {
+        if (Number.parseFloat(recordForm.amount) <= 0) {
             newErrors.amount = 'You cannot input a value of 0 or below';
         }
         setErrors(newErrors);
@@ -104,13 +104,14 @@ export function InputForm({onSubmit}) {
 
                     {/* Date Field */}
                     <div>
-                        <label>Date</label>
+                        <label for="date">Date</label>
                         <br/>
                         <input
                             type="date"
                             name="date"
                             value={recordForm.date}
                             onChange={handleInput}
+                            id="date"
                             data-testid="dateInput"
                         />
                         <br/>
@@ -119,13 +120,14 @@ export function InputForm({onSubmit}) {
 
                     {/* Category Field */}
                     <div>
-                        <label>Category</label>
+                        <label for="category">Category</label>
                         <br/>
                         <input
                             type="text"
                             name="category"
                             value={recordForm.category}
                             onChange={handleInput}
+                            id="category"
                             data-testid="catInput"
                         />
                         <br/>
@@ -134,13 +136,14 @@ export function InputForm({onSubmit}) {
 
                     {/* Description Field */}
                     <div>
-                        <label>Description</label>
+                        <label for="description">Description</label>
                         <br/>
                         <input
                             type="text"
                             name="description"
                             value={recordForm.description}
                             onChange={handleInput}
+                            id="description"
                             data-testid="descInput"
                         />
                         <br/>
@@ -149,13 +152,14 @@ export function InputForm({onSubmit}) {
 
                     {/* Amount Field */}
                     <div>
-                        <label>Amount</label>
+                        <label for="amount">Amount</label>
                         <br/>
                         <input
                             type="number"
                             name="amount"
                             value={recordForm.amount}
                             onChange={handleInput}
+                            id="amount"
                             data-testid="amtInput"
                         />
                         <br/>

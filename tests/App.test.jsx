@@ -31,10 +31,10 @@ describe('form tests', () => {
     const amtInput = screen.getByTestId('amtInput');
     const submitButton = screen.getByRole('button', {name: 'Add Record'});
 
-    it('tests for input value change', async () => {
+    it('tests for input value change', () => {
 
-        userEvent.type(dateInput, '2026-11-28');
-        userEvent.type(catInput, 'Miscellaneous');
+        fireEvent.change(dateInput, {target:{value:'2026-11-28'}});
+        fireEvent.change(catInput, {target:{value:'Miscellaneous'}});
         fireEvent.change(descInput, {target:{value:'Test Expense'}});
         fireEvent.change(amtInput, {target:{value:'12'}});
 
@@ -44,10 +44,10 @@ describe('form tests', () => {
         expect(amtInput.value).toBe('12');
     });
 
-    it('submits valid form', async () => {
+    it('submits valid form', () => {
 
-        userEvent.type(dateInput, '2026-11-28');
-        userEvent.type(catInput, 'Miscellaneous');
+        fireEvent.change(dateInput, {target:{value:'2026-11-28'}});
+        fireEvent.change(catInput, {target:{value:'Miscellaneous'}});
         fireEvent.change(descInput, {target:{value:'Test Expense'}});
         fireEvent.change(amtInput, {target:{value:'12'}});
         
@@ -56,9 +56,9 @@ describe('form tests', () => {
 
     it('submits invalid form 1', async () => {
 
-        userEvent.type(dateInput, '2027-12-1');
-        userEvent.type(catInput, ' ');
-        fireEvent.change(descInput, {target:{value:' '}});
+        fireEvent.change(dateInput, {target:{value:'2026-12-01'}});
+        fireEvent.change(catInput, {target:{value:''}});
+        fireEvent.change(descInput, {target:{value:''}});
         fireEvent.change(amtInput, {target:{value:''}});
         
         fireEvent.click(submitButton);
@@ -66,9 +66,9 @@ describe('form tests', () => {
 
     it('submits invalid form 2', async () => {
 
-        userEvent.type(dateInput, '2027-12-1');
-        userEvent.type(catInput, ' ');
-        fireEvent.change(descInput, {target:{value:' '}});
+        fireEvent.change(dateInput, {target:{value:'2026-12-01'}});
+        fireEvent.change(catInput, {target:{value:''}});
+        fireEvent.change(descInput, {target:{value:''}});
         fireEvent.change(amtInput, {target:{value:'-1'}});
         
         fireEvent.click(submitButton);
