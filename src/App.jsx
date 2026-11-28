@@ -105,7 +105,7 @@ export function InputForm({onSubmit}) {
 
                     {/* Date Field */}
                     <div>
-                        <label htmlFor="date">Date</label>
+                        <label>Date</label>
                         <br/>
                         <input
                             type="date"
