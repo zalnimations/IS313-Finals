@@ -43,9 +43,16 @@ pipeline {
       }
     }
     stage('Build') {
+      when {
+        anyOf {
+          branch 'main'
+          branch 'develop'
+        }
+      }
       steps { sh 'npm run build' }
     }
     stage('Archive Artifact') {
+      when {branch 'main'}
       steps {
         sh 'tar -czf "react-app-${BUILD_NUMBER}.tgz" dist Dockerfile'
         archiveArtifacts(
